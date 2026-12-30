@@ -1,0 +1,56 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char text[100];
+    char key[27];
+    int i;
+
+    printf("Enter plaintext: ");
+    fgets(text, sizeof(text), stdin);
+
+    printf("Enter 26-letter substitution key: ");
+    scanf("%26s", key);
+
+    if(strlen(key) != 26)
+    {
+        printf("Invalid key!");
+        return 0;
+    }
+
+    for(i = 0; i < 26; i++)
+    {
+        key[i] = toupper(key[i]);
+
+        if(key[i] < 'A' || key[i] > 'Z')
+        {
+            printf("Invalid key!");
+            return 0;
+        }
+
+        for(int j = 0; j < i; j++)
+        {
+            if(key[i] == key[j])
+            {
+                printf("Key must contain unique letters!");
+                return 0;
+            }
+        }
+    }
+
+    for(i = 0; text[i] != '\0'; i++)
+    {
+        if(text[i] >= 'A' && text[i] <= 'Z')
+            text[i] = key[text[i] - 'A'];
+
+        else if(text[i] >= 'a' && text[i] <= 'z')
+            text[i] = tolower(key[text[i] - 'a']);
+    }
+
+    printf("Encrypted text: %s", text);
+
+    return 0;
+}
