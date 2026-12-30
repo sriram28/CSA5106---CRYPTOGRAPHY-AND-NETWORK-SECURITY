@@ -1,0 +1,40 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char cipher[1000];
+    char symbols[100];
+    char letters[100];
+    int n, i, j;
+
+    printf("Enter ciphertext:\n");
+    fgets(cipher, sizeof(cipher), stdin);
+
+    printf("\nEnter number of substitution pairs: ");
+    scanf("%d", &n);
+
+    printf("\nEnter ciphertext symbol and plaintext letter:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf(" %c %c", &symbols[i], &letters[i]);
+    }
+
+    for(i = 0; cipher[i] != '\0'; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            if(cipher[i] == symbols[j])
+            {
+                cipher[i] = letters[j];
+                break;
+            }
+        }
+    }
+
+    printf("\nDecrypted message:\n%s", cipher);
+
+    return 0;
+}
