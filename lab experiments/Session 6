@@ -1,0 +1,39 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char cipher[500];
+    int a = 7, b = 25;
+    int i, inverse = 0;
+
+    printf("Enter ciphertext: ");
+    fgets(cipher, sizeof(cipher), stdin);
+
+    for(i = 1; i < 26; i++)
+    {
+        if((a * i) % 26 == 1)
+        {
+            inverse = i;
+            break;
+        }
+    }
+
+    for(i = 0; cipher[i] != '\0'; i++)
+    {
+        if(cipher[i] >= 'A' && cipher[i] <= 'Z')
+        {
+            cipher[i] = ((inverse * (cipher[i] - 'A' - b + 26)) % 26) + 'A';
+        }
+        else if(cipher[i] >= 'a' && cipher[i] <= 'z')
+        {
+            cipher[i] = ((inverse * (cipher[i] - 'a' - b + 26)) % 26) + 'a';
+        }
+    }
+
+    printf("\nAffine Key: a = %d, b = %d", a, b);
+    printf("\nDecrypted Plaintext: %s", cipher);
+
+    return 0;
+}
